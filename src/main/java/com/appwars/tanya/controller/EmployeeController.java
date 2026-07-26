@@ -8,6 +8,12 @@ import org.springframework.web.bind.annotation.RestController;
 import com.appwars.tanya.employee.MyEmployee;
 import com.appwars.tanya.service.EmployeeService;
 
+import java.util.List;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+
 @RestController
 @RequestMapping("api/employee")
 public class EmployeeController {
@@ -17,16 +23,22 @@ public class EmployeeController {
 	@PostMapping("/create")
 
 	public MyEmployee createEmployee(@RequestBody MyEmployee employee){	
+		
 		MyEmployee createdEmployee = employeeService.createEmployee(employee);
 		
-		System.out.println("Hello");
-		System.out.println("Hello1");
-		System.out.println("Hello2");
-		System.out.println("Hello3");
-
+//		System.out.println("Hello");
+//		System.out.println("Hello1");
+//		System.out.println("Hello2");
+//		System.out.println("Hello3");
+        
 
 		return createdEmployee;
 
+	}@GetMapping("/employees")
+	public List<MyEmployee> getEmployees(){
+		List<MyEmployee> employees = employeeService.getAllEmployees();
+		return employees;
 	}
+	
 
 }
